@@ -14,7 +14,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: var(--space); }
+html { scroll-behavior: smooth; background: linear-gradient(#0d1a38, var(--space) 70vh) var(--space) no-repeat; }
 body {
   margin: 0; color: var(--text);
   font: 400 1.0625rem/1.65 var(--sans);
@@ -170,6 +170,10 @@ footer { position: relative; background: rgba(4, 8, 20, 0.995); border-top: 1px 
 .footer-brand img { width: 220px; margin-bottom: 1rem; }
 .footer-brand a { display: block; width: fit-content; padding-block: 0.2rem; }
 footer a:hover { color: var(--cyan); }
+.footer-support { display: flex; flex-direction: column; gap: 0.15rem; }
+.footer-support h2 { font: 600 1.2rem/1.3 var(--sans); letter-spacing: 0; text-transform: none; margin-bottom: 0.5rem; }
+.footer-support a { padding-block: 0.25rem; color: var(--soft); }
+.footer-support a[aria-current] { color: #fff; }
 .incubation { display: flex; align-items: center; gap: 2rem; }
 .incubation p { max-width: 25ch; }
 .keep { white-space: nowrap; }
@@ -180,6 +184,16 @@ footer a:hover { color: var(--cyan); }
 .incubation-logos .nirmaan { padding: 4px; background: #fff; border-radius: 21px; }
 .footer-base { padding-block: 0.5rem 2rem; color: #93a5c2; font-size: 0.95rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; }
 .footer-base nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+
+/* Text pages: help, privacy and terms */
+.doc { max-width: 46rem; min-height: 70vh; margin-inline: auto; padding: clamp(3rem, 9vh, 6rem) 1.25rem clamp(4rem, 10vh, 7rem); }
+.doc h1 { font-size: clamp(2.3rem, 5.5vw, 4rem); line-height: 1.1; letter-spacing: 0.02em; }
+.doc h1::after { content: ""; display: block; width: 4.5rem; height: 2px; margin-top: 1.5rem; background: var(--cyan); }
+.doc-lead { margin-top: 1.5rem; font-size: 1.2rem; color: #d3dff2; }
+.doc h2 { margin-top: 2.5rem; font: 600 1.3rem/1.35 var(--sans); letter-spacing: 0; text-transform: none; }
+.doc p + p, .doc h2 + p { margin-top: 0.6rem; }
+.doc p a { color: #fff; text-decoration: underline; text-decoration-color: var(--cyan); text-underline-offset: 0.2em; }
+.doc p a:hover { color: var(--cyan); }
 
 /* Text sharpens into view; it is only hidden when JavaScript can show it again */
 .js .reveal { opacity: 0; filter: blur(14px); transition: opacity 0.9s var(--ease), filter 0.9s var(--ease); }
