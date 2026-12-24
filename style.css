@@ -152,8 +152,10 @@ p { color: var(--soft); text-wrap: pretty; }
 .scene-contact .panel { max-width: 60rem; margin-inline: auto; }
 .scene-contact h2::after { margin-inline: auto; }
 .scene-contact p { max-width: 54ch; margin-inline: auto; color: #d3dff2; }
+.contact-lines { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; margin: 1.75rem 0; }
+.phone { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 500; padding-block: 0.3rem; }
+.phone:hover { color: var(--cyan); }
 .email {
-  display: inline-block; margin: 1.75rem 0;
   font-size: clamp(1.4rem, 3.4vw, 2.75rem); font-weight: 500; line-height: 1.3;
   text-decoration: underline; text-decoration-color: var(--cyan);
   text-decoration-thickness: 1px; text-underline-offset: 0.25em;
@@ -166,6 +168,7 @@ p { color: var(--soft); text-wrap: pretty; }
 footer { position: relative; background: rgba(4, 8, 20, 0.995); border-top: 1px solid var(--line); }
 .footer-main { padding-block: clamp(2.5rem, 5vw, 4rem); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2.5rem; }
 .footer-brand img { width: 220px; margin-bottom: 1rem; }
+.footer-brand a { display: block; width: fit-content; padding-block: 0.2rem; }
 footer a:hover { color: var(--cyan); }
 .incubation { display: flex; align-items: center; gap: 2rem; }
 .incubation p { max-width: 25ch; }
