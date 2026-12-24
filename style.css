@@ -70,8 +70,8 @@ p { color: var(--soft); text-wrap: pretty; }
   content: ""; position: absolute; inset: auto -0.6rem -1px; height: 2px;
   background: var(--cyan); transform: scaleX(0); transition: transform 0.35s var(--ease);
 }
-.nav-links a:not(.button):hover, .nav-links a.is-active { color: #fff; }
-.nav-links a.is-active::after { transform: none; }
+.nav-links a:not(.button):hover, .nav-links a.is-active, .nav-links a[aria-current] { color: #fff; }
+.nav-links a.is-active::after, .nav-links a[aria-current]::after { transform: none; }
 .nav-toggle {
   display: none; width: 44px; height: 44px; margin-right: -11px;
   border: 0; padding: 0; background: none; cursor: pointer;
@@ -195,6 +195,20 @@ footer a:hover { color: var(--cyan); }
 .doc p a { color: #fff; text-decoration: underline; text-decoration-color: var(--cyan); text-underline-offset: 0.2em; }
 .doc p a:hover { color: var(--cyan); }
 
+/* Careers page */
+.careers { max-width: 64rem; }
+.careers > p { max-width: 42rem; }
+.careers .button { margin-top: 2rem; }
+.doc .doc-title { margin-top: clamp(3.5rem, 8vh, 5.5rem); font: 400 clamp(1.7rem, 3vw, 2.4rem)/1.2 var(--serif); letter-spacing: 0.02em; text-transform: uppercase; }
+.doc .doc-title + p { margin-top: 1rem; }
+.reasons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 1.75rem; }
+.reasons > div { border-top: 1px solid var(--cyan); padding-top: 1.25rem; }
+.reasons p, .apply p { margin-top: 0.4rem; }
+.apply { counter-reset: step; margin-top: 1.75rem; max-width: 42rem; }
+.apply li { counter-increment: step; position: relative; padding: 0 0 1.75rem 3.5rem; }
+.apply li::before { content: counter(step); position: absolute; left: 0; top: -0.3rem; font: 400 2rem/1 var(--serif); color: var(--cyan); }
+.careers .apply-note { margin-top: 1rem; }
+
 /* Text sharpens into view; it is only hidden when JavaScript can show it again */
 .js .reveal { opacity: 0; filter: blur(14px); transition: opacity 0.9s var(--ease), filter 0.9s var(--ease); }
 .js .reveal.is-visible { opacity: 1; filter: none; }
@@ -220,6 +234,7 @@ footer a:hover { color: var(--cyan); }
   .timeline li::before { left: -7px; top: 6px; }
   .incubation { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
 }
+@media (max-width: 760px) { .reasons { grid-template-columns: 1fr; gap: 1.5rem; } }
 @media (max-width: 520px) { .apps { grid-template-columns: 1fr; gap: 1.5rem; } }
 
 /* Upright screens: the planet sits in the top half, so text sits in the lower half.
