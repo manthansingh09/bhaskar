@@ -4,21 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Bhaskar Power is an early-stage deep-tech company working on a new approach to clean energy generation. Pre-incubated at Nirmaan, IIT Madras.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#060c1c">
 <title>Bhaskar Power: reimagining energy</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gilda+Display&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
+<!-- The planet scene is drawn here by space.js and moves with the page -->
+<canvas class="space" data-space aria-hidden="true"></canvas>
+
 <header class="nav" data-nav>
   <a class="brand" href="#top" aria-label="Bhaskar Power home">
-    <img src="assets/bhaskar-logo.webp" alt="Bhaskar Power" width="666" height="137">
+    <img src="assets/bhaskar-logo-light.webp" alt="Bhaskar Power" width="666" height="137">
   </a>
 
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
@@ -35,45 +38,43 @@
 </header>
 
 <main id="main">
-<section class="hero" id="top">
+<section class="hero" id="top" data-scene="rise">
   <div class="hero-copy">
-    <h1>Reimagining <span>energy.</span></h1>
-    <div class="hero-side">
-      <p class="lead">We are developing a new approach to clean energy generation, and testing it carefully at every stage.</p>
-      <div class="actions">
-        <a class="button primary" href="#roadmap">See our roadmap</a>
-        <a class="button ghost" href="#contact">Get in touch</a>
-      </div>
+    <h1><span>Reimagining</span> Energy</h1>
+    <p class="lead">We are developing a new approach to clean energy generation, and testing it carefully at every stage.</p>
+    <div class="actions">
+      <a class="button primary" href="#roadmap">See our roadmap</a>
+      <a class="button ghost" href="#contact">Get in touch</a>
     </div>
   </div>
+  <a class="scroll-cue" href="#approach" aria-label="Scroll to our approach">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+  </a>
+</section>
 
-  <!-- Rings are drawn by script.js around the brand mark. -->
-  <div class="halo" aria-hidden="true">
-    <svg data-rings viewBox="-900 -230 1800 460" preserveAspectRatio="xMidYMid slice"></svg>
-    <img src="assets/bhaskar-mark.webp" alt="" width="456" height="270">
+<section id="approach" class="scene scene-left" data-scene="right">
+  <div class="panel reveal">
+    <h2>New energy ideas deserve careful proof</h2>
+    <p>Our work is at an early stage, and claims about performance remain subject to rigorous testing. We are keeping the technical details private for now.</p>
+    <a class="button primary" href="#contact">Talk to us</a>
   </div>
 </section>
 
-<section id="approach" class="statement wrap reveal">
-  <h2>New energy ideas deserve careful proof.</h2>
-  <p>Our work is at an early stage, and claims about performance remain subject to rigorous testing. We are keeping the technical details private for now.</p>
-</section>
-
-<section id="applications" class="wrap section">
-  <div class="section-head reveal">
-    <h2>Where it could be useful.</h2>
+<section id="applications" class="scene scene-surface" data-scene="surface">
+  <div class="panel reveal">
+    <h2>Where it could be useful</h2>
   </div>
-  <div class="apps">
-    <div class="app reveal"><h3>Distributed power</h3><p>Explore whether the technology can support localized generation systems.</p></div>
-    <div class="app reveal"><h3>Industrial systems</h3><p>Investigate integration with industrial environments.</p></div>
-    <div class="app reveal"><h3>Remote energy</h3><p>Study applications where reliable local generation could be valuable.</p></div>
-    <div class="app reveal"><h3>Future infrastructure</h3><p>Develop a platform for entirely new energy-system architectures.</p></div>
+  <div class="apps reveal">
+    <div><h3>Distributed power</h3><p>Explore whether the technology can support localized generation systems.</p></div>
+    <div><h3>Industrial systems</h3><p>Investigate integration with industrial environments.</p></div>
+    <div><h3>Remote energy</h3><p>Study applications where reliable local generation could be valuable.</p></div>
+    <div><h3>Future infrastructure</h3><p>Develop a platform for entirely new energy-system architectures.</p></div>
   </div>
 </section>
 
-<section id="roadmap" class="wrap section roadmap">
-  <div class="section-head reveal">
-    <h2>From hypothesis to hardware.</h2>
+<section id="roadmap" class="scene scene-road" data-scene="horizon">
+  <div class="panel reveal">
+    <h2>From hypothesis to hardware</h2>
   </div>
   <ol class="timeline reveal">
     <li class="is-current" aria-current="step"><h3>Concept</h3><p>Define the core concept and its assumptions.</p><span class="now">We are here</span></li>
@@ -84,23 +85,23 @@
   </ol>
 </section>
 
-<section class="validation">
-  <div class="wrap reveal">
-    <h2>We want the evidence to speak for itself.</h2>
+<section class="scene scene-right" data-scene="left">
+  <div class="panel reveal">
+    <h2>We want the evidence to speak for itself</h2>
     <p>Bhaskar is being developed with an emphasis on measurable performance and independent validation. The goal is not to make extraordinary claims. It is to test an extraordinary hypothesis rigorously.</p>
   </div>
 </section>
 
-<section id="contact" class="contact">
-  <div class="wrap reveal">
-  <h2>Interested in working with Bhaskar?</h2>
-  <p>We are looking for researchers, engineers, institutions and strategic partners interested in the future of clean energy.</p>
-  <a class="email" href="mailto:contact@bhaskarpower.in">contact@bhaskarpower.in</a>
-  <div class="actions">
-    <a class="button primary" href="mailto:contact@bhaskarpower.in">Write to us</a>
-    <button class="button ghost" type="button" data-copy="contact@bhaskarpower.in" hidden>Copy email address</button>
-    <span class="copy-status" role="status"></span>
-  </div>
+<section id="contact" class="scene scene-contact" data-scene="sunrise">
+  <div class="panel reveal">
+    <h2>Interested in working with Bhaskar?</h2>
+    <p>We are looking for researchers, engineers, institutions and strategic partners interested in the future of clean energy.</p>
+    <a class="email" href="mailto:contact@bhaskarpower.in">contact@bhaskarpower.in</a>
+    <div class="actions">
+      <a class="button primary" href="mailto:contact@bhaskarpower.in">Write to us</a>
+      <button class="button ghost" type="button" data-copy="contact@bhaskarpower.in" hidden>Copy email address</button>
+      <span class="copy-status" role="status"></span>
+    </div>
   </div>
 </section>
 </main>
@@ -108,11 +109,11 @@
 <footer>
   <div class="wrap footer-main">
     <div class="footer-brand">
-      <img src="assets/bhaskar-logo.webp" alt="Bhaskar Power" width="666" height="137" loading="lazy">
+      <img src="assets/bhaskar-logo-light.webp" alt="Bhaskar Power" width="666" height="137" loading="lazy">
       <a href="mailto:contact@bhaskarpower.in">contact@bhaskarpower.in</a>
     </div>
     <div class="incubation">
-      <p>Pre-incubated at <strong>Nirmaan</strong>, the pre-incubator of <strong>IIT&nbsp;Madras</strong></p>
+      <p>Pre-incubated at <strong>Nirmaan</strong>, the <span class="keep">pre-incubator</span> of <strong>IIT&nbsp;Madras</strong></p>
       <div class="incubation-logos">
         <img src="assets/nirmaan.webp" alt="Nirmaan" width="316" height="320" loading="lazy">
         <img src="assets/iit-madras.webp" alt="Indian Institute of Technology Madras" width="320" height="320" loading="lazy">
@@ -120,7 +121,7 @@
     </div>
   </div>
   <div class="wrap footer-base">
-    <span>© 2026 Bhaskar Power</span>
+    <span>© 2026 Bhaskar Power. Earth and Moon imagery: NASA.</span>
     <nav aria-label="Footer">
       <a href="#approach">Approach</a>
       <a href="#applications">Applications</a>
@@ -131,5 +132,6 @@
 </footer>
 
 <script src="script.js" defer></script>
+<script src="space.js" defer></script>
 </body>
 </html>

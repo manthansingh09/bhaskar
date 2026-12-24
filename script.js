@@ -62,28 +62,6 @@
     document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
   }
 
-  // Hero rings: quiet orbits around the brand mark, with light moving along them.
-  const rings = document.querySelector("[data-rings]");
-  if (rings) {
-    const addRing = (rx, ry, className) => {
-      const ring = document.createElementNS("http://www.w3.org/2000/svg", "ellipse");
-      ring.setAttribute("rx", rx);
-      ring.setAttribute("ry", ry);
-      ring.setAttribute("class", className);
-      rings.append(ring);
-      return ring;
-    };
-    for (let n = 0; n < 9; n++) {
-      const rx = 215 + n * (52 + n * 6);
-      const ry = 128 + n * (24 + n * 3);
-      addRing(rx, ry, "ring");
-      const pulse = addRing(rx, ry, n % 3 === 1 ? "pulse is-green" : "pulse");
-      pulse.setAttribute("pathLength", "2000");
-      pulse.style.setProperty("--t", `${18 + n * 3}s`);
-      pulse.style.setProperty("--d", `${-n * 7.3}s`);
-    }
-  }
-
   const copyButton = document.querySelector("[data-copy]");
   const copyStatus = document.querySelector(".copy-status");
   if (copyButton && navigator.clipboard) {
